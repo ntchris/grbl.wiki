@@ -52,7 +52,7 @@ can use BCNC or Arduino IDE Serial monitor or any serial tool:
 * run M3 s300 to slow down the motor first if you have not already disabled the ESC brake and you don't like motor hard brake.
 * run M3 s0 or M5 to stop the motor completely.
  
-# This release is made for Ant Pcb CNC ( if you don't want to use Nucleo stm32 and only want to use a commonly available Arduino ) or similar desktop CNC machines....that's why it supports brushless ESC, and CoreXY is already enabled in the release build file (two build files, one support corexy another support regular 3 axis.)
+#### This release is made for Ant Pcb CNC ( if you don't want to use Nucleo stm32 and only want to use a commonly available Arduino ) or similar desktop CNC machines....that's why it supports brushless ESC, and CoreXY is already enabled in the release build file (two build files, one support corexy another support regular 3 axis.)
 Check out more on the Ant PCB CNC :   
 * https://www.youtube.com/c/TheAntPCBMaker/featured  
 * https://www.reddit.com/r/TheANT/
