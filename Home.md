@@ -61,4 +61,5 @@ Check out more on the Ant PCB CNC :
 * load grbl_ESC_244Hz_coreXY.zip for coreXY cnc system (like Ant cnc)
 * load grbl_ESC_244Hz.zip for regular 3 axis cnc system.
 
-
+see this youtube video
+https://www.youtube.com/watch?v=3LyrXCAOUk0
