@@ -6,11 +6,10 @@ Welcome to the grbl wiki!
 
 1. This release added support for brushless ESC, including brushed ESC and brushless ESC, hobby RC car ESC and drone ESC.  The current ESC control signal is 244HZ, should be supported by most of the brushless drone ESC and brushless car ESC. Unfortunately many Brushed ESC do not support this high frequency, they only support 60HZ, so changing config.h file is necessary.
 the PWM pin is arduino Pin11, the motor PWM pin,  if using the red CNC shield, it's the "Z Stop" pin.
-
 1. Added new system setting $38 for ESC type, default is 0. Just like changing any other setting, in serial interface, run $38= to set it: 
-  $38=0,  to disable esc, using regular motor, as usual.
-  $38=1, to use drone brushless ESC, meaning ESC control signal on time starts from 1ms. This also support brushed ESC, but currently I am using 244HZ for the ESC control signal, which is most likely too high for traditional brushed ESC. in that case you can modify the config file to use 60HZ setting.
-  $38=2, to use RC hobby CAR brushless ESC, meaning ESC control signal on time starts from 1.5ms. (<1.5ms is for brake and reverse)
+* $38=0,  to disable esc, using regular motor, as usual.
+* $38=1, to use drone brushless ESC, meaning ESC control signal on time starts from 1ms. This also support brushed ESC, but currently I am using 244HZ for the ESC control signal, which is most likely too high for traditional brushed ESC. in that case you can modify the config file to use 60HZ setting.
+* $38=2, to use RC hobby CAR brushless ESC, meaning ESC control signal on time starts from 1.5ms. (<1.5ms is for brake and reverse)
 
 ## features:
 *  Support ESC initialization (as a safety feature of the ESC, it must accept a sane signal first to start working properly.
@@ -18,22 +17,17 @@ the PWM pin is arduino Pin11, the motor PWM pin,  if using the red CNC shield, i
 *  Support ESC soft stop,  "slowly" slow down motor speed, this can prevent ESC from sudden brake when running at high speed, which has a big impact to the system.
    Suggest change the ESC firmware setting to disable the brake function to prevent ESC suddenly brake from 10000RPM to 0RPM.
  
-## CoreXY is already enabled.
 
 ## Changing ESC PWM signal frequency
-Currently the code is using 244HZ which is pretty good.
-In case you do need to use 60HZ for the ESC, modify config.h
+1. Currently the code is using 244HZ which is pretty good.
+2. In case you do need to use 60HZ for the ESC, modify config.h
+*  uncomment this line:  `//#define ESC_PWM_FREQ_60HZ 60`
+*  comment out this line: ` #define ESC_PWM_FREQ_244HZ 244`
+*  However due to the slow frequency (60HZ) and longer period (1000ms/60=16.67ms) of the cycle , only a very small range of duty cycle from 1.5ms to 2.0ms is valid for the ESC in a long period of 16.6ms, so we don't have much of power level in this case, only 9.
 
-  uncomment this line: //#define ESC_PWM_FREQ_60HZ 60
-  comment out this line : #define ESC_PWM_FREQ_244HZ 244 
-
- However due to the slow frequency (60HZ) and longer period (1000ms/60=16.67ms) of the cycle ,
- only a very small range of duty cycle from 1.5ms to 2.0ms is valid for the ESC in a long period of 16.6ms, 
-so we don't have much of power level in this case, only 9..
-
-Or, if you want to use 488HZ,  
-uncomment this line //#define ESC_PWM_FREQ_488HZ 488
-and must comment out 60 and 244 lines.
+3. Or, if you want to use 488HZ,  
+*  uncomment this line `//#define ESC_PWM_FREQ_488HZ 488`
+*  and must comment out 60 and 244 lines.
 
 ## Connecting ESC and Arduino / CNC Shield
 ESC signal cable has 3wires, signal, 5V, GND and two power wires.
@@ -58,7 +52,7 @@ can use BCNC or Arduino IDE Serial monitor or any serial tool:
 * run M3 s300 to slow down the motor first if you have not already disabled the ESC brake and you don't like motor hard brake.
 * run M3 s0 or M5 to stop the motor completely.
  
-#This release is made for Ant Pcb CNC ( if you don't want to use Nucleo stm32 and only want to use a commonly available Arduino ) or similar desktop CNC machines....that's why it supports brushless ESC, and CoreXY is already enabled.
+# This release is made for Ant Pcb CNC ( if you don't want to use Nucleo stm32 and only want to use a commonly available Arduino ) or similar desktop CNC machines....that's why it supports brushless ESC, and CoreXY is already enabled in the release build file (two build files, one support corexy another support regular 3 axis.)
 Check out more on the Ant PCB CNC :   
 * https://www.youtube.com/c/TheAntPCBMaker/featured  
 * https://www.reddit.com/r/TheANT/
